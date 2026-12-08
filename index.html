@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NESTORA</title>
+    <!-- Basic Icons -->
+     <script src="https://kit.fontawesome.com/df5e76a41c.js" crossorigin="anonymous"></script>
+<link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="nav">
+        <nav class="navbar">
+            <h2>NESTORA</h2>
+
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+                <span class="nav-toggle-bars" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+                <span class="nav-toggle-label">Menu</span>
+            </button>
+
+            <div class="nav-menu" id="nav-menu">
+            <div class="nav-links">
+                <a href="#home" class="active"><i class="bx bx-home-alt" /></i>Home</a>
+                <a href="#about"><i class="bx bx-apartment" /></i>Services</a>
+                <a href="#services"><i class="bx bx-community" /></i>About</a>
+                <a href="#contact"><i class="bx bx-phone" /></i>Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="#login" class="btn1"><i class="bx bx-user" /></i>Login</a>
+                <a href="#signup" class="btn2"><i class="bx bx-user-plus" /></i>Sign Up</a>
+            </div>
+            </div>
+        </nav>
+    </div>
+    <div class="nitvh" id="home">
+        <h1 class="welcome">Welcome to NESTORA</h1>
+        <h1>The Place to Find Your Perfect <br> Home in Cameron</h1>
+        <h3>Discover quality houses, apartments and rooms <br> near you -- quickly and easily </h3>
+    </div>
+    <div class="littlebar">
+        <div class="house">
+            <div class="dropdown">
+                <i class="bx bx-home-alt" aria-hidden="true"></i>
+                <p>Property Type</p>
+                <button type="button" onclick="myFunction(this)" class="dropbtn">All types</button>
+                <div class="dropdown-content">
+                    <a href="#">Houses</a>
+                    <a href="#">Apartments</a>
+                    <a href="#">Rooms</a>
+                </div>
+            </div>
+        </div>
+         <div class="house">
+            <div class="dropdown">
+                <i class="bx bx-bed-alt" aria-hidden="true"></i>
+                <p>Bed rooms</p>
+                <button type="button" onclick="myFunction(this)" class="dropbtn">Any</button>
+                <div class="dropdown-content">
+                    <a href="#">Bunk Beds</a>
+                    <a href="#">Royal Beds</a>
+                    <a href="#">Fairy Beds</a>
+                </div>
+            </div>
+        </div>
+         <div class="house">
+            <div class="dropdown">
+                <i class="bxr2 bx-price-tag" aria-hidden="true"></i>
+                <p>Any Price</p>
+                <button type="button" onclick="myFunction(this)" class="dropbtn">Price Range</button>
+                <div class="dropdown-content">
+                    <a href="#">200,000frs</a>
+                    <a href="#">300,000frs</a>
+                    <a href="#">400,000frs</a>
+                </div>
+            </div>
+        </div>
+    </div><br>
+    <div class="trust">
+        <h2>Why Choose Us?</h2>
+        <div class="first">
+        <i class="fa-regular fa-circle-check"></i>
+            <p>Verified Listings</p>
+        </div>
+        <div class="first">
+        <i class="fa-regular fa-circle-check"></i>
+            <p>Trusted Landlords</p>
+        </div>
+        <div class="first">
+        <i class="fa-regular fa-circle-check"></i>
+            <p>24/7 Customer Support</p>
+        </div>
+        <div class="first">
+        <i class="fa-regular fa-circle-check"></i>
+            <p>Find nearby properties</p>
+        </div>
+        <div class="first">
+        <i class="fa-regular fa-circle-check"></i>
+            <p>Secure and easy booking</p>
+        </div>
+    </div>
+<div class="rent" id="properties">
+    <h1>Popular Properties</h1>
+    <p>Top-rated listings in your area</p>
+    <div class="haz">
+        <div class="slideshow-container">
+        <article class="mySlides property-slide fade">
+            <div class="property-image">
+                <img src="Sunset Skyline with Futuristic Tower.png" alt="Futuristic tower at sunset">
+                <span class="numbertext">1 / 5</span>
+                <button class="favorite-button" type="button" aria-label="Add Futuristic Skyline Residence to favorites" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                </button>
+            </div>
+            <div class="property-info">
+                <div>
+                    <h2>Futuristic Skyline Residence</h2>
+                    <p class="property-price">Price: <strong>Add price</strong></p>
+                </div>
+                <button class="details-button" type="button" aria-expanded="false">
+                    View Details
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </button>
+                <p class="property-extra" hidden>Additional details for this property can be added here.</p>
+            </div>
+        </article>
+
+        <article class="mySlides property-slide fade">
+            <div class="property-image">
+                <img src="Grand Royal Hotel Entrance.png" alt="Entrance to the Grand Royal Hotel">
+                <span class="numbertext">2 / 5</span>
+                <button class="favorite-button" type="button" aria-label="Add Grand Royal Residence to favorites" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                </button>
+            </div>
+            <div class="property-info">
+                <div>
+                    <h2>Grand Royal Residence</h2>
+                    <p class="property-price">Price: <strong>Add price</strong></p>
+                </div>
+                <button class="details-button" type="button" aria-expanded="false">
+                    View Details
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </button>
+                <p class="property-extra" hidden>Additional details for this property can be added here.</p>
+            </div>
+        </article>
+
+        <article class="mySlides property-slide fade">
+            <div class="property-image">
+                <img src="Sunset Skyline with Futuristic Tower.png" alt="Futuristic tower at sunset">
+                <span class="numbertext">3 / 5</span>
+                <button class="favorite-button" type="button" aria-label="Add Sunset Skyline Home to favorites" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                </button>
+            </div>
+            <div class="property-info">
+                <div>
+                    <h2>Sunset Skyline Home</h2>
+                    <p class="property-price">Price: <strong>Add price</strong></p>
+                </div>
+                <button class="details-button" type="button" aria-expanded="false">
+                    View Details
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </button>
+                <p class="property-extra" hidden>Additional details for this property can be added here.</p>
+            </div>
+        </article>
+
+        <article class="mySlides property-slide fade">
+            <div class="property-image">
+                <img src="Sunset Skyline with Futuristic Tower.png" alt="Futuristic tower at sunset">
+                <span class="numbertext">4 / 5</span>
+                <button class="favorite-button" type="button" aria-label="Add Sunset Tower Apartments to favorites" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                </button>
+            </div>
+            <div class="property-info">
+                <div>
+                    <h2>Sunset Tower Apartments</h2>
+                    <p class="property-price">Price: <strong>Add price</strong></p>
+                </div>
+                <button class="details-button" type="button" aria-expanded="false">
+                    View Details
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </button>
+                <p class="property-extra" hidden>Additional details for this property can be added here.</p>
+            </div>
+        </article>
+
+        <article class="mySlides property-slide fade">
+            <div class="property-image">
+                <img src="Grand Royal Hotel Entrance.png" alt="Entrance to the Grand Royal Hotel">
+                <span class="numbertext">5 / 5</span>
+                <button class="favorite-button" type="button" aria-label="Add Grand Royal Hotel Suites to favorites" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                </button>
+            </div>
+            <div class="property-info">
+                <div>
+                    <h2>Grand Royal Hotel Suites</h2>
+                    <p class="property-price">Price: <strong>Add price</strong></p>
+                </div>
+                <button class="details-button" type="button" aria-expanded="false">
+                    View Details
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </button>
+                <p class="property-extra" hidden>Additional details for this property can be added here.</p>
+            </div>
+        </article>
+
+        <button class="prev" type="button" onclick="plusSlides(-1)" aria-label="Previous property">&#10094;</button>
+        <button class="next" type="button" onclick="plusSlides(1)" aria-label="Next property">&#10095;</button>
+    </div>
+    <div class="slide-dots" aria-label="Choose a property">
+        <button class="dot" type="button" onclick="currentSlide(1)" aria-label="Show property 1"></button>
+        <button class="dot" type="button" onclick="currentSlide(2)" aria-label="Show property 2"></button>
+        <button class="dot" type="button" onclick="currentSlide(3)" aria-label="Show property 3"></button>
+        <button class="dot" type="button" onclick="currentSlide(4)" aria-label="Show property 4"></button>
+        <button class="dot" type="button" onclick="currentSlide(5)" aria-label="Show property 5"></button>
+    </div>
+    </div>
+</div>
+<div class="about" id="about">
+    <div class="about-copy">
+        <h1>About Us</h1>
+        <p>Welcome to our property management company! We are dedicated to providing exceptional service and high-quality accommodations for our guests.</p>
+        <p class="about-more" id="about-more" hidden>We are 100% committed to ensuring that your stay with us is comfortable, convenient, and memorable. Our team of experienced professionals is passionate about hospitality and strives to exceed your expectations in every way.</p>
+        <button class="read-more-button" type="button" aria-expanded="false" aria-controls="about-more">
+            Read More
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+    </div>
+    <img src="Confident Real Estate Agent Presentation.png" alt="Real estate agent presenting a property">
+</div>
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <a class="footer-logo" href="#home">NESTORA</a>
+            <p>Find a place to feel at home. Explore houses, apartments, and rooms in Cameroon.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+            <h2>Explore</h2>
+            <a href="#home">Home</a>
+            <a href="#properties">Popular Properties</a>
+            <a href="#about">About Us</a>
+        </nav>
+        <div class="footer-cta">
+            <h2>Ready to find your home?</h2>
+            <p>Browse our popular properties and find a place that fits you.</p>
+            <a class="footer-button" href="#properties">
+                Explore Properties
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 NESTORA. All rights reserved.</p>
+    </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
