@@ -163,7 +163,7 @@ body {
     color: white;
     background:
         linear-gradient(90deg, rgba(0, 0, 40, 0.72), rgba(0, 0, 40, 0.12)),
-        url("Grand Royal Hotel Entrance.png") right center / cover no-repeat;
+        url("./img/WELCOME.jpeg") right center / cover no-repeat;
 }
 .welcome {
     font-size: 60px;
