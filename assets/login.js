@@ -108,20 +108,23 @@ loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   authStatus.textContent = "";
 
+  const loginSubmit = loginForm.querySelector(".auth-submit");
   const formData = new FormData(loginForm);
   const email = String(formData.get("email")).trim().toLowerCase();
-  const role = String(formData.get("login-role"));
+  const password = String(formData.get("password"));
+  loginSubmit.disabled = true;
+  authStatus.textContent = "Checking your login...";
 
   try {
-    const user = getAccounts().find((account) => account.email === email && account.role === role);
+    const user = getAccounts().find((account) => account.email === email);
     if (!user) {
-      authStatus.textContent = "No account matches that email and account type.";
+      authStatus.textContent = "No account was found for this email in this browser. Use the same browser you signed up with.";
       return;
     }
 
-    const passwordData = await hashPassword(String(formData.get("password")), user.salt);
+    const passwordData = await hashPassword(password, user.salt);
     if (passwordData.hash !== user.hash) {
-      authStatus.textContent = "The password is incorrect.";
+      authStatus.textContent = "That password is incorrect. Use the password you chose when signing up.";
       return;
     }
 
@@ -130,5 +133,7 @@ loginForm.addEventListener("submit", async (event) => {
     authStatus.textContent = error.message.includes("HTTPS or localhost")
       ? error.message
       : "Unable to log in. Check browser storage settings and try again.";
+  } finally {
+    loginSubmit.disabled = false;
   }
 });
