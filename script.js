@@ -108,6 +108,41 @@ if (readMoreButton) {
   });
 }
 
+const contactForm = document.querySelector(".contact-form");
+
+if (contactForm) {
+  const contactSubmit = contactForm.querySelector(".contact-submit");
+  const contactStatus = contactForm.querySelector(".contact-status");
+
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    contactSubmit.disabled = true;
+    contactStatus.textContent = "Sending your message...";
+    contactStatus.classList.remove("is-error");
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(contactForm),
+      });
+
+      const result = await response.json();
+      if (!response.ok || result.success !== "true") {
+        throw new Error(result.message || "The message could not be sent.");
+      }
+
+      contactForm.reset();
+      contactStatus.textContent = "Thanks! Your message has been sent.";
+    } catch (error) {
+      contactStatus.textContent = "We couldn't send your message. Please try again.";
+      contactStatus.classList.add("is-error");
+    } finally {
+      contactSubmit.disabled = false;
+    }
+  });
+}
+
 const slideshowContainer = document.querySelector(".slideshow-container");
 
 if (slideshowContainer && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -140,4 +175,41 @@ if (slideshowContainer && !window.matchMedia("(prefers-reduced-motion: reduce)")
   });
 
   startAutoAdvance();
+}
+
+const homeSession = localStorage.getItem("nestora-session");
+
+if (homeSession) {
+  try {
+    const user = JSON.parse(homeSession);
+    if (typeof user.name === "string" && user.name.trim()) {
+      const welcomeHeading = document.getElementById("home-welcome");
+      if (welcomeHeading) {
+        welcomeHeading.textContent = `Welcome, ${user.name}!`;
+      }
+
+      const navActions = document.querySelector(".nav-actions");
+      if (navActions) {
+        navActions.replaceChildren();
+
+        const greeting = document.createElement("span");
+        greeting.className = "user-greeting";
+        greeting.textContent = `Hi, ${user.name}`;
+
+        const logoutLink = document.createElement("a");
+        logoutLink.className = "btn2";
+        logoutLink.href = "#";
+        logoutLink.textContent = "Log Out";
+        logoutLink.addEventListener("click", (event) => {
+          event.preventDefault();
+          localStorage.removeItem("nestora-session");
+          window.location.reload();
+        });
+
+        navActions.append(greeting, logoutLink);
+      }
+    }
+  } catch (error) {
+    localStorage.removeItem("nestora-session");
+  }
 }
