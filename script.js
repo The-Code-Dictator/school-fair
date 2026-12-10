@@ -123,19 +123,31 @@ if (contactForm) {
     try {
       const response = await fetch(contactForm.action, {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(contactForm),
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(Object.fromEntries(new FormData(contactForm))),
       });
 
-      const result = await response.json();
-      if (!response.ok || result.success !== "true") {
-        throw new Error(result.message || "The message could not be sent.");
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error("The email service returned an invalid response. Check your FormSubmit setup.");
+      }
+
+      const succeeded = result.success === true || result.success === "true";
+      if (!response.ok || !succeeded) {
+        throw new Error(result.message || `The email service returned HTTP ${response.status}.`);
       }
 
       contactForm.reset();
       contactStatus.textContent = "Thanks! Your message has been sent.";
     } catch (error) {
-      contactStatus.textContent = "We couldn't send your message. Please try again.";
+      contactStatus.textContent = error instanceof Error
+        ? `Message not sent: ${error.message}`
+        : "Message not sent. Check your connection and try again.";
       contactStatus.classList.add("is-error");
     } finally {
       contactSubmit.disabled = false;
