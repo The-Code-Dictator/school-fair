@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in or create a NESTORA landlord or tenant account.">
+    <title>Login or Sign Up | NESTORA</title>
+    <link rel="stylesheet" href="login.css">
+    
+</head>
+<body>
+    <main class="auth-page">
+        <a class="auth-brand" href="../index.html">NESTORA</a>
+        <section class="auth-card" aria-labelledby="auth-title">
+            <a class="auth-back" href="../index.html">&larr; Back to home</a>
+            <p class="auth-eyebrow">Your next place starts here</p>
+            <h1 id="auth-title">Welcome to NESTORA</h1>
+            <p class="auth-intro">Sign in or create an account to continue.</p>
+
+            <div class="auth-tabs" role="tablist" aria-label="Account options">
+                <button class="auth-tab is-active" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-panel" data-auth-tab="login">Log In</button>
+                <button class="auth-tab" id="signup-tab" type="button" role="tab" aria-selected="false" aria-controls="signup-panel" data-auth-tab="signup">Sign Up</button>
+            </div>
+
+            <form class="auth-form" id="login-panel" role="tabpanel" aria-labelledby="login-tab">
+                <fieldset class="role-options">
+                    <legend>I am a</legend>
+                    <label class="role-option">
+                        <input type="radio" name="login-role" value="tenant" required>
+                        <span>Tenant</span>
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="login-role" value="landlord" required>
+                        <span>Landlord</span>
+                    </label>
+                </fieldset>
+                <label for="login-email">Email</label>
+                <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                <label for="login-password">Password</label>
+                <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+                <button class="auth-submit" type="submit">Log In</button>
+            </form>
+
+            <form class="auth-form" id="signup-panel" role="tabpanel" aria-labelledby="signup-tab" hidden>
+                <fieldset class="role-options">
+                    <legend>I want to join as a</legend>
+                    <label class="role-option">
+                        <input type="radio" name="signup-role" value="tenant" required>
+                        <span>Tenant</span>
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="signup-role" value="landlord" required>
+                        <span>Landlord</span>
+                    </label>
+                </fieldset>
+                <fieldset class="payment-options">
+                    <legend>Platform fee payment method</legend>
+                    <label class="role-option">
+                        <input type="radio" name="payment-method" value="MTN MoMo" required>
+                        <span>MTN Mobile Money</span>
+                    </label>
+                    <p class="payment-instructions">
+                        Send the platform fee to <strong>675 751 745</strong>. Confirm the fee with NESTORA before paying.
+                        This demo cannot collect or automatically verify payments.
+                    </p>
+                </fieldset>
+                <label for="signup-name">Full name</label>
+                <input id="signup-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+                <label for="signup-email">Email</label>
+                <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                <label for="signup-phone">Phone number</label>
+                <input id="signup-phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" required>
+                <label for="signup-password">Password</label>
+                <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+                <button class="auth-submit" type="submit">Create Account</button>
+            </form>
+
+            <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
+            <p class="auth-note">Demo accounts are saved only in this browser on this device.</p>
+        </section>
+    </main>
+    <script src="login.js"></script>
+</body>
+</html>
